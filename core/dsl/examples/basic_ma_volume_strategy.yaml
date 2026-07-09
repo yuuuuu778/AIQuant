@@ -1,0 +1,54 @@
+strategy:
+  name: "MA Volume Breakout"
+  description: "5日均线上穿20日均线，且成交量大于20日均量1.5倍时买入。"
+market:
+  type: "A_SHARE"
+  universe: "user_defined"
+  filters:
+    - exclude_st
+    - exclude_suspended
+    - exclude_new_stock_60d
+    - exclude_delisted
+timeframe:
+  bar: "1d"
+signal:
+  entry:
+    - name: "ma5_cross_ma20"
+      expression: "cross_up(ma(close, 5), ma(close, 20))"
+      description: "5日均线上穿20日均线。"
+    - name: "volume_breakout"
+      expression: "volume > ma(volume, 20) * 1.5"
+      description: "成交量大于20日均量1.5倍。"
+  exit:
+    - name: "take_profit_or_stop_loss"
+      expression: "risk_exit_triggered"
+      description: "由止盈止损触发退出。"
+position:
+  size: 0.2
+  max_positions: 5
+risk:
+  stop_loss:
+    type: "percent"
+    value: 0.05
+  take_profit:
+    type: "percent"
+    value: 0.15
+execution:
+  t_plus_1: true
+  delay: 1
+  commission: 0.0003
+  slippage: 0.001
+  allow_buy_limit_up: false
+  allow_sell_limit_down: false
+factors:
+  - moving_average
+  - volume_breakout
+tags:
+  - A_SHARE
+  - ma_cross
+  - volume
+metadata:
+  source_type: "example"
+  created_by: "system"
+  notes: "Sprint 2 valid DSL example."
+
